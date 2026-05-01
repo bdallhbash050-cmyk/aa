@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة خطوبة</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f7e6f0,#fff);
+    font-family:Arial;
+}
+
+/* الظرف */
+.envelope{
+    width:420px;
+    height:300px;
+    background:#d46a8c;
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* الغطاء */
+.flap{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:210px solid transparent;
+    border-right:210px solid transparent;
+    border-top:150px solid #b84f72;
+    transform-origin:top;
+    transition:0.6s;
+    z-index:3;
+}
+
+/* اضغط */
+.tap{
+    position:absolute;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    z-index:4;
+    pointer-events:none;
+}
+
+/* الكارت */
+.card{
+    position:absolute;
+    width:92%;
+    height:92%;
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-sizing:border-box;
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.6s;
+    z-index:2;
+}
+
+/* التاريخ */
+.date{
+    margin-top:8px;
+    font-weight:bold;
+    color:#b84f72;
+}
+
+/* المكان */
+.location{
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* الأشخاص */
+.people{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+}
+
+.person{
+    width:45%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* الصور */
+.person-img{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #d46a8c;
+}
+
+/* الاسم */
+.name{
+    font-size:15px;
+    font-weight:bold;
+    margin-top:6px;
+}
+
+/* فتح */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .card{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.envelope.open .tap{
+    opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="this.classList.toggle('open')">
+
+    <div class="flap"></div>
+
+    <div class="tap">📩 اضغط لفتح الدعوة</div>
+
+    <div class="card">
+
+        <h2>💍 دعوة خطوبة</h2>
+
+        <div class="date">📅 12/7/2026</div>
+
+        <div class="people">
+
+            <div class="person">
+                <img class="person-img" src="https://i.ibb.co/HSrFzG8/Whats-App-Image-2026-04-30-at-11-56-34-PM.jpg">
+                <div class="name">Abdallah</div>
+            </div>
+
+            <div class="person">
+                <img class="person-img" src="https://i.ibb.co/1GqdVKMy/Whats-App-Image-2026-04-30-at-11-57-57-PM.jpg">
+                <div class="name">Shorouk</div>
+            </div>
+
+        </div>
+
+        <div class="location">📍 السيدة زينب - القاهرة</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
